@@ -7,3 +7,6 @@ Thumbs.db
 *.log
 
 # Copias de seguridad del HTML original (ya está en /legacy)
+
+# Copia local del HTML original: no se publica (evita exponer el material de la academia)
+legacy/
