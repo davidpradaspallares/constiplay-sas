@@ -1,0 +1,24 @@
+{
+  "name": "constiplay-sas",
+  "version": "1.0.0",
+  "description": "ConstiPlay SAS — Entrenamiento gamificado por temarios para las oposiciones de Técnico del Servicio Andaluz de Salud.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "manifest": "node scripts/generate-manifest.mjs",
+    "check": "node scripts/check-topics.mjs",
+    "build:css": "tailwindcss -c tailwind.config.cjs -i assets/css/tailwind.src.css -o assets/css/tailwind.css --minify",
+    "build": "npm run manifest && npm run build:css"
+  },
+  "keywords": [
+    "oposiciones",
+    "sas",
+    "constiplay",
+    "temario",
+    "quiz"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

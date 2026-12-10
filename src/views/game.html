@@ -1,0 +1,97 @@
+<!-- ========================================================= -->
+<!-- VISTA 2: PANTALLA DE JUEGO ACTIVO (TEST / CONTRARRELOJ)   -->
+<!-- ========================================================= -->
+<section id="view-game" data-view="game" class="hidden space-y-5">
+
+    <!-- Barra Superior de Estado -->
+    <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+            <button data-action="confirm-exit" class="text-slate-400 hover:text-crimson-600 p-2 rounded-lg hover:bg-slate-100 transition" title="Abandonar partida">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div>
+                <span id="game-mode-badge" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-navy-100 text-navy-800">Modo Simulacro SAS</span>
+                <div class="text-xs text-slate-500 font-medium mt-0.5" id="game-progress-text">Pregunta 1 de 10</div>
+            </div>
+        </div>
+
+        <!-- Temporizador -->
+        <div id="timer-box" class="hidden items-center gap-2 bg-slate-100 border border-slate-200 px-3.5 py-1.5 rounded-xl">
+            <i id="timer-icon" class="fa-solid fa-clock text-navy-700"></i>
+            <span id="timer-display" class="font-display font-extrabold text-lg text-navy-900">00:00</span>
+        </div>
+
+        <!-- Racha y Marcador -->
+        <div class="flex items-center gap-3">
+            <div id="combo-container" class="hidden combo-badge items-center gap-1 bg-amber-100 border border-amber-300 text-amber-800 px-3 py-1 rounded-full text-xs font-extrabold">
+                <i class="fa-solid fa-fire text-amber-600"></i>
+                <span id="combo-count">2</span>x Racha
+            </div>
+            <div class="bg-slate-100 px-3 py-1.5 rounded-xl text-right">
+                <div class="text-[10px] uppercase font-bold text-slate-400">Marcador</div>
+                <div class="text-sm font-display font-extrabold text-emerald-600"><span id="live-correct">0</span> <span class="text-slate-400 font-normal">/</span> <span id="live-wrong" class="text-crimson-600">0</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Barra de Progreso -->
+    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+        <div id="game-progress-bar" class="bg-gradient-to-r from-sas-500 to-navy-800 h-full transition-all duration-300" style="width: 10%"></div>
+    </div>
+
+    <!-- Tarjeta de Pregunta -->
+    <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="question-epigraph-tag" class="inline-flex items-center gap-1.5 text-xs font-semibold text-sas-800 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-lg">
+                <i class="fa-solid fa-bookmark text-sas-600"></i>
+                <span>Epígrafe 1.1</span>
+            </span>
+            <span id="question-penalty-tag" class="text-[11px] font-medium text-slate-400">Penalización SAS: -0,33</span>
+        </div>
+
+        <!-- Enunciado -->
+        <h2 id="question-text" class="font-display font-bold text-base sm:text-xl text-navy-900 leading-snug">
+            Cargando pregunta...
+        </h2>
+
+        <!-- Contenedor de 4 Opciones (Simulacro SAS) -->
+        <div id="options-container" class="space-y-3"></div>
+
+        <!-- Contenedor Verdadero / Falso (Contrarreloj 60s) -->
+        <div id="tf-container" class="hidden grid grid-cols-2 gap-4 pt-2">
+            <button data-action="answer-tf" data-tf="true" id="btn-tf-true" class="option-btn py-5 px-4 rounded-2xl border-2 border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-900 font-display font-extrabold text-lg flex flex-col items-center justify-center gap-2">
+                <i class="fa-solid fa-circle-check text-2xl text-emerald-600"></i>
+                <span>VERDADERO</span>
+            </button>
+            <button data-action="answer-tf" data-tf="false" id="btn-tf-false" class="option-btn py-5 px-4 rounded-2xl border-2 border-crimson-200 bg-crimson-50/70 hover:bg-crimson-100 text-crimson-900 font-display font-extrabold text-lg flex flex-col items-center justify-center gap-2">
+                <i class="fa-solid fa-circle-xmark text-2xl text-crimson-600"></i>
+                <span>FALSO</span>
+            </button>
+        </div>
+
+        <!-- Refuerzo tras responder en Verdadero/Falso -->
+        <p id="tf-feedback" class="hidden text-sm font-semibold rounded-xl px-4 py-3 border-l-4 leading-snug"></p>
+
+        <!-- Panel de Justificación Jurídica Oficial -->
+        <div id="feedback-box" class="hidden animate-slide-up rounded-xl p-5 border-l-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 font-display font-bold text-base" id="feedback-header">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>¡Respuesta Correcta!</span>
+                </div>
+                <span id="feedback-article-badge" class="text-xs font-extrabold uppercase px-2.5 py-1 rounded bg-white/90 text-navy-900 border border-slate-200 shadow-sm">
+                    Fundamento
+                </span>
+            </div>
+            <p id="feedback-explanation" class="text-sm text-slate-700 leading-relaxed">
+                Justificación jurídica.
+            </p>
+            <div class="pt-3 flex justify-end">
+                <button id="btn-next-question" data-action="next-question" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-display font-bold text-sm flex items-center justify-center gap-2 shadow transition">
+                    <span>Siguiente pregunta</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>

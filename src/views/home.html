@@ -1,0 +1,153 @@
+<!-- ========================================================= -->
+<!-- VISTA 1: PANTALLA DE INICIO Y CONFIGURACIÓN POR TEMARIO   -->
+<!-- ========================================================= -->
+<section id="view-home" data-view="home" class="space-y-6">
+
+    <!-- Selector Modular de Temario -->
+    <div class="glass-card rounded-2xl p-5 sm:p-6 border-l-4 border-l-sas-600 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+                <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sas-700 bg-emerald-100 px-2.5 py-0.5 rounded-full mb-1.5">
+                    <i class="fa-solid fa-book-medical"></i> Temario Oficial Técnico SAS
+                </span>
+                <h2 class="font-display text-lg sm:text-xl font-extrabold text-navy-900">Selecciona el Tema de Estudio</h2>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-center">
+                <a href="./docs/como-anadir-temas.html" class="text-xs font-bold px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-import text-sas-600"></i> Cómo añadir un tema (JSON)
+                </a>
+            </div>
+        </div>
+
+        <!-- Grid de Temas Disponibles -->
+        <div id="topics-selector-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Se renderiza dinámicamente desde JS -->
+        </div>
+    </div>
+
+    <!-- Panel de Resumen del Tema Activo + Repaso de Fallos -->
+    <div class="glass-card rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-gradient-to-r from-white to-slate-50">
+        <div class="space-y-1">
+            <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600" id="active-topic-badge">TEMA 1 ACTIVO</span>
+                <span class="text-xs text-slate-400">•</span>
+                <span class="text-xs font-semibold text-sas-700" id="active-topic-mastery-text">Dominio global: 0%</span>
+            </div>
+            <h3 class="font-display font-bold text-base sm:text-lg text-navy-900" id="active-topic-title">La Constitución Española de 1978</h3>
+            <p class="text-xs text-slate-600" id="motivational-quote">«Cada artículo que dominas hoy es un punto que te adelanta en la lista definitiva del SAS.»</p>
+        </div>
+
+        <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end bg-white p-3.5 rounded-xl border border-slate-200 shrink-0 shadow-sm">
+            <div>
+                <div class="text-[11px] text-slate-500 font-semibold">Fallos pendientes en este tema</div>
+                <div class="flex items-baseline gap-1.5">
+                    <span class="text-2xl font-display font-extrabold text-crimson-600" id="home-failed-count">0</span>
+                    <span class="text-xs text-slate-400">preguntas</span>
+                </div>
+            </div>
+            <button id="btn-review-failed-home" data-action="start-failed-review" disabled class="text-xs font-bold px-3.5 py-2.5 rounded-xl bg-crimson-600 text-white hover:bg-crimson-700 disabled:opacity-40 disabled:cursor-not-allowed transition shadow-sm">
+                <i class="fa-solid fa-rotate-right mr-1"></i> Repasar fallos
+            </button>
+        </div>
+    </div>
+
+    <!-- Paso 1: Selección de Modo de Juego -->
+    <div>
+        <h3 class="font-display font-bold text-base sm:text-lg text-navy-900 mb-3 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs flex items-center justify-center">1</span>
+            Elige modalidad de entrenamiento
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Modo 1: Simulacro SAS -->
+            <div data-action="select-mode" data-mode="simulacro" id="card-mode-simulacro" class="mode-card cursor-pointer glass-card rounded-2xl p-5 border-2 border-navy-800 bg-blue-50/30 transition relative overflow-hidden">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-11 h-11 rounded-xl bg-navy-900 text-white flex items-center justify-center text-lg shadow-sm">
+                        <i class="fa-solid fa-file-signature"></i>
+                    </div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider bg-navy-100 text-navy-800 px-2 py-0.5 rounded-full">65 Preguntas Oficiales</span>
+                </div>
+                <h4 class="font-display font-bold text-navy-900 text-base">Modo Simulacro SAS</h4>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Test oficial completo (1-60 + R1-R5) con justificación jurídica literal del solucionario.</p>
+                <div class="mt-3 pt-3 border-t border-slate-200/80 flex items-center justify-between">
+                    <span class="text-[11px] font-semibold text-navy-800">Penalización SAS (-0,33)</span>
+                    <label class="relative inline-flex items-center cursor-pointer" data-action="noop">
+                        <input type="checkbox" id="toggle-penalty" class="sr-only peer" checked>
+                        <div class="w-9 h-5 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-crimson-600"></div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Modo 2: Esquema & Trampas (Flashcards / Preceptos) -->
+            <div data-action="select-mode" data-mode="flashcards" id="card-mode-flashcards" class="mode-card cursor-pointer glass-card rounded-2xl p-5 border-2 border-transparent hover:border-slate-300 transition">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-500 text-navy-950 flex items-center justify-center text-lg shadow-sm">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">Esquema + Trampas</span>
+                </div>
+                <h4 class="font-display font-bold text-navy-900 text-base">Esquema & Trampas</h4>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Flashcards interactivas con fechas clave, las 4 reformas (1992, 2011, 2024 y mayo 2026), plazos y mayorías.</p>
+                <div class="mt-3 pt-3 border-t border-slate-200/80">
+                    <span class="text-[11px] font-semibold text-amber-700"><i class="fa-solid fa-lightbulb mr-1"></i> Retención rápida de datos</span>
+                </div>
+            </div>
+
+            <!-- Modo 3: Contrarreloj 60s -->
+            <div data-action="select-mode" data-mode="contrarreloj" id="card-mode-contrarreloj" class="mode-card cursor-pointer glass-card rounded-2xl p-5 border-2 border-transparent hover:border-slate-300 transition">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="w-11 h-11 rounded-xl bg-crimson-600 text-white flex items-center justify-center text-lg shadow-sm">
+                        <i class="fa-solid fa-stopwatch"></i>
+                    </div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider bg-crimson-100 text-crimson-800 px-2 py-0.5 rounded-full">Verdadero / Falso</span>
+                </div>
+                <h4 class="font-display font-bold text-navy-900 text-base">Contrarreloj 60s</h4>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Ráfaga rápida con las trampas de los distractores del test del Tema 1 para entrenar reflejos.</p>
+                <div class="mt-3 pt-3 border-t border-slate-200/80">
+                    <span class="text-[11px] font-semibold text-crimson-600"><i class="fa-solid fa-bolt mr-1"></i> Récord personal: <span id="speed-record">0</span> aciertos</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Paso 2: Filtro por Epígrafes del Tema y Configuración de Examen -->
+    <div class="glass-card rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 class="font-display font-bold text-base sm:text-lg text-navy-900 flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full bg-navy-900 text-white text-xs flex items-center justify-center">2</span>
+                Filtra por Epígrafe del Tema y ajusta el examen
+            </h3>
+            <div class="flex flex-wrap items-center gap-3">
+                <!-- Temporizador opcional en Simulacro -->
+                <label id="exam-timer-option" class="flex items-center gap-2 text-xs font-semibold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 cursor-pointer">
+                    <input type="checkbox" id="toggle-exam-timer" class="rounded text-navy-800 focus:ring-0">
+                    <i class="fa-regular fa-clock text-navy-700"></i>
+                    <span>Cronómetro examen</span>
+                </label>
+
+                <!-- Cantidad de preguntas -->
+                <div id="question-count-container" class="flex items-center gap-2">
+                    <span class="text-xs font-semibold text-slate-500">Preguntas:</span>
+                    <select id="select-num-questions" class="text-xs font-bold bg-slate-100 border border-slate-300 rounded-lg px-2.5 py-1.5 text-navy-900 focus:outline-none focus:border-navy-800">
+                        <option value="10" selected>10 preguntas</option>
+                        <option value="20">20 preguntas</option>
+                        <option value="35">35 preguntas</option>
+                        <option value="all">Examen Completo (65)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid de Epígrafes del Tema Activo -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="epigraphs-filter-grid">
+            <!-- Se inyecta dinámicamente desde JS -->
+        </div>
+
+        <!-- Botón Principal de Inicio -->
+        <div class="pt-2">
+            <button data-action="start-game" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-navy-900 via-navy-800 to-sas-900 hover:from-navy-800 hover:to-sas-800 text-white font-display font-bold text-base sm:text-lg shadow-lg shadow-navy-900/20 flex items-center justify-center gap-3 transition transform active:scale-[0.99]">
+                <i class="fa-solid fa-play text-amber-400"></i>
+                <span id="start-btn-label">COMENZAR SIMULACRO SAS</span>
+            </button>
+        </div>
+    </div>
+</section>

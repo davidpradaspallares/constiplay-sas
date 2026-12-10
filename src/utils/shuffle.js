@@ -1,0 +1,13 @@
+// =========================================================
+// shuffle.js — Utilidades de barajado
+// =========================================================
+
+/** Devuelve una copia barajada del array (Fisher-Yates). */
+export function shuffleArray(array) {
+    const arr = [...array];
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}

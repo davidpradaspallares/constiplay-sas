@@ -1,0 +1,195 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://constiplay.sas/schemas/tema.schema.json",
+  "title": "Tema ConstiPlay SAS",
+  "description": "Formato de un tema del temario para ConstiPlay SAS. Un archivo JSON por tema en la carpeta /temas.",
+  "type": "object",
+  "required": [
+    "version",
+    "id",
+    "number",
+    "title",
+    "epigraphs",
+    "questions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Versión del formato."
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Identificador único y estable del tema (p. ej. 'tema_2'). No lo cambies o se perderá el progreso asociado."
+    },
+    "number": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Número del tema. Debe ser único entre todos los temas."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Título oficial del tema."
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "Descripción breve mostrada en la tarjeta del selector."
+    },
+    "epigraphs": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Epígrafes en los que se divide el tema.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "code",
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "flashcards": {
+      "type": "array",
+      "description": "Tarjetas de estudio para el modo Esquema & Trampas (opcional).",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "epigraph",
+          "front",
+          "back",
+          "trap"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "epigraph": {
+            "type": "string",
+            "minLength": 1,
+            "description": "id del epígrafe al que pertenece."
+          },
+          "type": {
+            "type": "string",
+            "description": "Categoría (p. ej. 'Fechas Clave')."
+          },
+          "front": {
+            "type": "string",
+            "minLength": 1
+          },
+          "article": {
+            "type": "string",
+            "description": "Precepto o norma de referencia."
+          },
+          "back": {
+            "type": "string",
+            "minLength": 1
+          },
+          "trap": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Preguntas del test del tema.",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "numLabel",
+          "epigraph",
+          "question",
+          "options",
+          "correctIndex",
+          "tfStatement",
+          "tfAnswer",
+          "foundation",
+          "explanation"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Único dentro del tema."
+          },
+          "numLabel": {
+            "type": "string",
+            "description": "Etiqueta (p. ej. 'Pregunta 1')."
+          },
+          "epigraph": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "options": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "correctIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "tfStatement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tfAnswer": {
+            "type": "boolean"
+          },
+          "foundation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "explanation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tfFalse": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Afirmación FALSA emparejada (para el modo Contrarreloj). Opcional."
+          },
+          "tfTrue": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Afirmación VERDADERA cuando tfStatement es falsa. Opcional."
+          }
+        }
+      }
+    }
+  }
+}

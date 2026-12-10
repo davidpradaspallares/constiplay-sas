@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "id": "tema_2",
+  "number": 2,
+  "title": "Título oficial del tema",
+  "subtitle": "Descripción breve del contenido del tema",
+  "epigraphs": [
+    { "id": "2.1", "code": "2.1", "name": "Nombre del epígrafe" }
+  ],
+  "flashcards": [
+    {
+      "id": "fc_2_1",
+      "epigraph": "2.1",
+      "type": "Fecha Clave",
+      "front": "Pregunta o dato clave a recordar",
+      "article": "Precepto / norma de referencia",
+      "back": "Respuesta oficial detallada",
+      "trap": "Trampa típica de examen a evitar"
+    }
+  ],
+  "questions": [
+    {
+      "id": "t2_q1",
+      "numLabel": "Pregunta 1",
+      "epigraph": "2.1",
+      "question": "Enunciado de la pregunta:",
+      "options": [
+        "Opción A (incorrecta)",
+        "Opción B (correcta)",
+        "Opción C (incorrecta)",
+        "Opción D (incorrecta)"
+      ],
+      "correctIndex": 1,
+      "tfStatement": "Afirmación verdadera o falsa para el modo Contrarreloj.",
+      "tfAnswer": true,
+      "foundation": "Artículo / norma que fundamenta la respuesta",
+      "explanation": "Justificación jurídica literal de la respuesta correcta."
+    }
+  ]
+}

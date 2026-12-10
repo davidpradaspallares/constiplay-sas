@@ -1,0 +1,16 @@
+<!-- ========================================================= -->
+<!-- MODAL 3: CONFIRMACIÓN PERSONALIZADO                       -->
+<!-- ========================================================= -->
+<div id="confirm-modal" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4 text-center">
+        <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mx-auto text-xl">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h4 class="font-display font-bold text-lg text-navy-900" id="confirm-title">¿Abandonar el simulacro?</h4>
+        <p class="text-xs text-slate-600" id="confirm-desc">Si sales ahora, perderás el progreso de esta partida en curso.</p>
+        <div class="flex gap-3 pt-2">
+            <button data-action="close-confirm" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Seguir estudiando</button>
+            <button data-action="confirm-yes" id="confirm-yes-btn" class="flex-1 py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-xs">Sí, confirmar</button>
+        </div>
+    </div>
+</div>

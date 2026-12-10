@@ -1,0 +1,9 @@
+# Dependencias
+node_modules/
+
+# Archivos temporales / sistema
+.DS_Store
+Thumbs.db
+*.log
+
+# Copias de seguridad del HTML original (ya está en /legacy)

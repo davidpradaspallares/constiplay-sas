@@ -1,0 +1,21 @@
+/* =========================================================
+   views.css — Ajustes específicos de vistas y modales
+   ========================================================= */
+
+/* Transición suave entre vistas */
+[data-view] {
+    animation: slideUp 0.3s ease-out forwards;
+}
+
+/* Estado activo de las tarjetas de modo */
+.mode-card {
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Ajuste de altura mínima de la flashcard para pantallas pequeñas */
+@media (max-width: 640px) {
+    .flashcard-container,
+    .flashcard-inner {
+        min-height: 340px;
+    }
+}
