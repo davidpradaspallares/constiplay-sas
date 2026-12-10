@@ -4,6 +4,8 @@ Entrenamiento gamificado por temarios para las oposiciones de **Técnico del Ser
 
 Aplicación web **100 % offline** (ES Modules + servidor estático propio), con los temas separados en archivos JSON individuales para poder añadir nuevos temarios sin tocar código. Tailwind está compilado, y las fuentes e iconos se sirven en local: no necesita internet.
 
+🌐 **App en vivo:** <https://davidpradaspallares.github.io/constiplay-sas/>
+
 ## Requisitos
 
 - [Node.js](https://nodejs.org) ≥ 18 (solo para el servidor de desarrollo y los scripts).
